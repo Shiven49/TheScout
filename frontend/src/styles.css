@@ -1,0 +1,120 @@
+/* Single-file functional styling — dark, minimal, no framework. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0f1419;
+  --panel: #1a2230;
+  --accent: #4ade80;
+  --text: #e5e9f0;
+  --muted: #8a94a6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.scout-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.scout-page header h1 { margin: 0; }
+.scout-page header p { color: var(--muted); margin-top: 4px; }
+
+/* --- cascade + pitch --- */
+.scout-controls {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  margin: 24px 0;
+  align-items: start;
+}
+
+.club-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+select, input[type='number'] {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #2a3646;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 14px;
+  width: 100%;
+}
+
+/* --- pitch --- */
+.pitch-wrap { max-width: 420px; margin: 0 auto; }
+.pitch-caption { text-align: center; color: var(--muted); margin: 0 0 8px; }
+.pitch { width: 100%; background: #14532d; border-radius: 8px; }
+.pitch--empty {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 300px; background: var(--panel); border-radius: 8px;
+  color: var(--muted);
+}
+.pitch-line { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.4; }
+.pitch-slot { cursor: pointer; }
+.pitch-slot circle { fill: var(--panel); stroke: var(--text); stroke-width: 0.4; }
+.pitch-slot text { fill: var(--text); font-size: 3px; pointer-events: none; }
+.pitch-slot:hover circle { stroke: var(--accent); }
+.pitch-slot--selected circle { fill: var(--accent); stroke: var(--accent); }
+.pitch-selected { text-align: center; color: var(--accent); }
+
+/* --- budget --- */
+.budget-panel {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.budget-panel label { display: flex; flex-direction: column; gap: 6px; }
+.budget-secondary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+input[type='range'] { width: 100%; accent-color: var(--accent); }
+
+/* --- button --- */
+.scout-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #052e16;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.scout-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --- results --- */
+.recommendations { margin-top: 28px; }
+.archetype h3 { color: var(--accent); margin-bottom: 12px; }
+.archetype__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.player-card {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 14px;
+}
+.player-card__name { font-weight: 600; }
+.player-card__meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.player-card__score { color: var(--accent); font-weight: 600; margin-top: 8px; }
+
+.error { color: #f87171; }

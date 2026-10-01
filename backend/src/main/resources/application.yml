@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: the-scout-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/thescout}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000 # 1h — deterministic tactical queries are safe to cache
+
+server:
+  port: 8080
+
+ml-service:
+  base-url: ${ML_SERVICE_URL:http://localhost:8000}
+  timeout-ms: 5000

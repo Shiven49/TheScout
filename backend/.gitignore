@@ -1,0 +1,12 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+!.mvn/wrapper/
+.env
+.env.*
+!.env.example
+*.log
