@@ -1,0 +1,68 @@
+entity_type,category,attribute_name,data_type,normalization_target,description
+Player,Physical,acceleration,Continuous,0.0 to 1.0,Burst speed over the first 5 meters
+Player,Physical,sprint_speed,Continuous,0.0 to 1.0,Top end speed over distance
+Player,Physical,agility,Continuous,0.0 to 1.0,Ability to change direction without losing momentum
+Player,Physical,balance,Continuous,0.0 to 1.0,Ability to stay upright under physical challenge
+Player,Physical,jumping_reach,Continuous,0.0 to 1.0,Maximum aerial height reached
+Player,Physical,strength,Continuous,0.0 to 1.0,Ability to out-muscle opponents
+Player,Physical,stamina,Continuous,0.0 to 1.0,Rate of physical decay over 90 minutes
+Player,Physical,natural_fitness,Continuous,0.0 to 1.0,Baseline recovery rate between matches
+Player,Physical,injury_proneness,Continuous,0.0 to 1.0,Historical frequency of missing matches (Lower is better)
+Player,Physical,preferred_foot_left,Boolean,0 or 1,One-hot encoded flag for left foot preference
+Player,Physical,preferred_foot_right,Boolean,0 or 1,One-hot encoded flag for right foot preference
+Player,Mental,aggression,Continuous,0.0 to 1.0,Likelihood of committing to a physical challenge
+Player,Mental,anticipation,Continuous,0.0 to 1.0,Ability to predict game events before they happen
+Player,Mental,bravery,Continuous,0.0 to 1.0,Willingness to risk injury for the ball
+Player,Mental,composure,Continuous,0.0 to 1.0,Performance under high-pressure scenarios
+Player,Mental,concentration,Continuous,0.0 to 1.0,Late-game error rate decay
+Player,Mental,decisions,Continuous,0.0 to 1.0,Ratio of correct choices (pass vs. shoot vs. dribble)
+Player,Mental,determination,Continuous,0.0 to 1.0,Output when the team is losing
+Player,Mental,flair,Continuous,0.0 to 1.0,Tendency to attempt unorthodox or low-probability actions
+Player,Mental,leadership,Continuous,0.0 to 1.0,Influence on surrounding players' performance
+Player,Mental,off_the_ball,Continuous,0.0 to 1.0,Spatial movement into attacking pockets
+Player,Mental,positioning,Continuous,0.0 to 1.0,Spatial discipline in defensive transitions
+Player,Mental,teamwork,Continuous,0.0 to 1.0,Adherence to tactical instructions over individual glory
+Player,Mental,vision,Continuous,0.0 to 1.0,Ability to see passing lanes others cannot
+Player,Mental,work_rate,Continuous,0.0 to 1.0,Volume of off-ball running
+Player,Technical,passing_short,Continuous,0.0 to 1.0,Short-range accuracy
+Player,Technical,technique_first_touch,Continuous,0.0 to 1.0,First touch and ball control under pressure
+Player,Technical,dribbling_close_control,Continuous,0.0 to 1.0,Close control at speed
+Player,Technical,finishing_box,Continuous,0.0 to 1.0,Accuracy inside the penalty box
+Player,Technical,heading_accuracy,Continuous,0.0 to 1.0,Accuracy and power of aerial contacts
+Player,Technical,long_shots,Continuous,0.0 to 1.0,Accuracy outside the box
+Player,Technical,crossing_delivery,Continuous,0.0 to 1.0,Delivery from wide areas into the box
+Player,Technical,tackling_clean,Continuous,0.0 to 1.0,Clean ball-winning ability without fouling
+Player,Technical,marking_tightness,Continuous,0.0 to 1.0,Tightness to the assigned opposition player
+Player,Technical,set_pieces,Continuous,0.0 to 1.0,Free Kicks/Corners/Penalty taking composite
+Player,Event_Data,xg_p90,Continuous,0.0 to 1.0,Expected Goals per 90 (Positional Percentile)
+Player,Event_Data,xa_p90,Continuous,0.0 to 1.0,Expected Assists per 90 (Positional Percentile)
+Player,Event_Data,progressive_carries_p90,Continuous,0.0 to 1.0,Carries advancing ball 10+ yards
+Player,Event_Data,progressive_passes_p90,Continuous,0.0 to 1.0,Completed passes advancing ball 10+ yards
+Player,Event_Data,sca_p90,Continuous,0.0 to 1.0,Shot-Creating Actions per 90
+Player,Event_Data,pass_completion_under_pressure,Continuous,0.0 to 1.0,Accuracy when directly closed down
+Player,Event_Data,defensive_duel_win_pct,Continuous,0.0 to 1.0,Success rate in 1v1 defensive situations
+Player,Event_Data,aerial_duel_win_pct,Continuous,0.0 to 1.0,Success rate in aerial battles
+Player,Event_Data,padj_interceptions,Continuous,0.0 to 1.0,Possession-Adjusted defensive reading
+Player,Event_Data,padj_tackles,Continuous,0.0 to 1.0,Possession-Adjusted tackling volume
+Player,Event_Data,pressures_final_third,Continuous,0.0 to 1.0,Offensive defensive work
+Coach,In_Possession,build_up_tempo,Continuous,0.0 to 1.0,Speed of ball circulation (0=Slow 1=Frenetic)
+Coach,In_Possession,passing_directness,Continuous,0.0 to 1.0,0=Tiki-taka 1=Route One
+Coach,In_Possession,attacking_width,Continuous,0.0 to 1.0,How much the team stretches the pitch laterally
+Coach,In_Possession,positional_freedom,Boolean,0 or 1,1=Fluid interchanging 0=Rigid grid
+Coach,In_Possession,cross_frequency,Continuous,0.0 to 1.0,Reliance on wide deliveries vs central penetration
+Coach,In_Possession,box_overload,Continuous,0.0 to 1.0,Number of players committed to the penalty area
+Coach,Out_Of_Possession,defensive_line_height,Continuous,0.0 to 1.0,Average starting position of the center-backs
+Coach,Out_Of_Possession,line_of_engagement,Continuous,0.0 to 1.0,Where the team initiates first defensive action
+Coach,Out_Of_Possession,pressing_intensity_ppda,Continuous,0.0 to 1.0,Passes allowed per defensive action (Inverted)
+Coach,Out_Of_Possession,pressing_trap_wide,Boolean,0 or 1,Forces play outside
+Coach,Out_Of_Possession,pressing_trap_inside,Boolean,0 or 1,Forces play central
+Coach,Out_Of_Possession,marking_system_zonal,Boolean,0 or 1,1=Zonal 0=Man-to-man
+Coach,Out_Of_Possession,tackling_aggression,Continuous,0.0 to 1.0,0=Delay 1=Dive into tackles
+Coach,Transitions,attacking_transition_counter,Boolean,0 or 1,1=Counter-Attack instantly 0=Recycle possession
+Coach,Transitions,defensive_transition_counterpress,Boolean,0 or 1,1=Counter-Press instantly 0=Drop back
+Coach,Transitions,gk_distribution_short,Boolean,0 or 1,Plays short to CBs
+Coach,Transitions,gk_distribution_long,Boolean,0 or 1,Kicks long to Target Man
+Club,Constraints,transfer_budget_limit,Integer,Absolute Value,Max upfront cash available (e.g. 40000000)
+Club,Constraints,wage_cap_limit_annual,Integer,Absolute Value,Strict ceiling on annual salary (e.g. 5000000)
+Club,Constraints,max_age_policy,Integer,Absolute Value,Hard cutoff for player age targets (e.g. 25)
+Club,Constraints,non_eu_slots_available,Integer,Absolute Value,Available registration slots for foreign players
