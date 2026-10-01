@@ -62,19 +62,43 @@ npm install && npm run dev           # http://localhost:5173
 - [x] PitchPicker: SVG pitch rendered from club formation, click slot → position_code
 - [x] BudgetPanel: budget slider + wage cap / max age / non-EU inputs
 - [x] RecommendationGrid: 3 archetype sections, PlayerCard shows league/country
-- [x] ScoutPage composition + loading/error/422 states; plain CSS (`styles.css`)
+- [x] ScoutPage composition + loading/error states; plain CSS (`styles.css`)
+- [ ] Align error display with backend statuses; the client currently describes 422 as a TCO/PSR violation, but the backend filters individual players instead
 - [ ] Polish: crest/photo display once player data includes image URLs
 
 ### Backend
 - [x] `ScoutService.run()`: club resolve → `@Cacheable` → `MlServiceClient` → `findAllByIdIn` hydration → `ScoutResponse`
 - [x] Cache key hashing (`ScoutRequest.cacheKey()`)
+- [x] Match the nested `{clubId, positionCode, constraints}` request contract and validate its constraint fields
+- [x] Apply authoritative annual TCO/PSR filtering during Java hydration; hide candidates with unknown cost data
+- [x] Map ML service timeouts, connectivity failures, and HTTP errors to gateway statuses
 - [x] `GET /api/clubs` cascade endpoint (division=1)
-- [ ] `422` rejection path for PSR violations (`TcoCalculator.violatesPsr` exists, not yet wired into the request path)
-- [ ] Error handling for ML service timeout/unavailable
+- [ ] Clarify the budget contract: ML treats `transfer_budget_limit` as a maximum fee, while Java compares annualized fee + wages against it; decide whether this is one limit or separate fee/TCO limits
+- [ ] Align validation and no-match response behavior across frontend/backend
+
+#### Current scout response behavior
+
+| Case | Current behavior |
+| :--- | :--- |
+| Invalid request body or constraint values | Spring validation returns `400 Bad Request` |
+| Unknown club | `404 Not Found` |
+| ML service HTTP error | `502 Bad Gateway` |
+| ML service unavailable / connection failure | `503 Service Unavailable` |
+| ML service timeout | `504 Gateway Timeout` |
+| Valid request with no eligible players | `200 OK` with empty recommendation lists |
+| Candidate exceeds Java TCO limit or has unknown cost data | Candidate is omitted; request remains `200 OK` |
+
+There is currently no request-level PSR rule that justifies `422`: the request
+contains user-selected search limits, not a server-owned club spending ceiling.
+Recommended behavior is to retain `400` for malformed or invalid inputs and
+`200` for valid searches with no matches. Add `422` only if a distinct business
+rule is introduced, such as a persisted club policy that the submitted request
+itself violates. Do not use `422` to mean “no players found.”
 
 ### ML service — done pending real data
 - [ ] Swap `BCEWithLogitsLoss` for contrastive/InfoNCE if labels support it
 - [ ] Model versioning (weights path per version) if multiple models coexist
+- [ ] Collect reviewed fit labels before changing the loss or retraining; current training input is `club_id, player_id, fit_label`
 
 ### Infra / ops
 - [ ] Dockerfiles for each service + compose entries (currently only DB/Redis)
@@ -84,6 +108,7 @@ npm install && npm run dev           # http://localhost:5173
 ### Data
 - [ ] Data team delivery per SCHEMA.md (players + **clubs incl. tactical profiles + formations** + labels) — **no fake/seed data; dev waits on real data**
 - [ ] Decide GK support — needs separate attribute block (not currently modeled)
+- [ ] Add player photos, club crests, and league assets from a licensed provider; render flags from country codes rather than curating one image per player
 
 ---
 

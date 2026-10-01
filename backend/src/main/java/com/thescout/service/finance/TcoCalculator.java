@@ -24,7 +24,7 @@ public class TcoCalculator {
         return amortized.add(wage);
     }
 
-    /** TODO: PSR check — does annual TCO fit inside the club's allowed spend? */
+    /** Whether the player's annualized fee plus wages exceed the club's limit. */
     public boolean violatesPsr(Player player, BigDecimal transferFee, BigDecimal budget) {
         return annualTco(player, transferFee).compareTo(budget) > 0;
     }
